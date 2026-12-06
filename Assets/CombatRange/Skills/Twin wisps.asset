@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d5c4ce9c92842540a5218adcbb9764e, type: 3}
+  m_Name: Twin wisps
+  m_EditorClassIdentifier: Assembly-CSharp::Hollow.Combat.WeaveSkill
+  title: Twin wisps
+  model: {fileID: 4300000, guid: 02e6b50337dce4547a664314d6343ac7, type: 2}
+  ink: {r: 0.945098, g: 0.6117647, b: 0.69803923, a: 1}
+  windup: 0.068
+  interval: 0.38
+  reach: 14
+  speed: 24
+  damage: 11
+  restLength: 0.86
+  windupLength: 0.55
+  attackLength: 1.37
+  squashHold: 0.12
+  widthCompensation: 0.5
+  trailWidth: 0.092
+  trailLifetime: 0.09
+  hitRadius: 0.18
+  hitPause: 0.022
+  impactSize: 1
+  impactFlecks: 6
+  cameraKick: 0.046
+  muzzleOffset: 0.38
+  pullback: 0.18
+  stagger: 0.038
+  shoulderOffset: 0.29
+  waveWidth: 0.85
+  minimumCrossingDistance: 1

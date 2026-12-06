@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4feb1bdea912e74eafa539d23c7b82c, type: 3}
+  m_Name: Skipstone
+  m_EditorClassIdentifier: Assembly-CSharp::Hollow.Combat.SkipstoneSkill
+  title: Skipstone
+  model: {fileID: 4300000, guid: 02ff095e5d7b0894289da12834950462, type: 2}
+  ink: {r: 0.45098037, g: 0.88235295, b: 0.7882353, a: 1}
+  windup: 0.072
+  interval: 0.49
+  reach: 14
+  speed: 21
+  damage: 18
+  restLength: 0.86
+  windupLength: 0.55
+  attackLength: 1.5
+  squashHold: 0.12
+  widthCompensation: 0.5
+  trailWidth: 0.092
+  trailLifetime: 0.09
+  hitRadius: 0.18
+  hitPause: 0.022
+  impactSize: 1
+  impactFlecks: 6
+  cameraKick: 0.046
+  muzzleOffset: 0.38
+  pullback: 0.18
+  hopLength: 3.3
+  hopHeight: 1.03
+  groundClearance: 0.17
+  bounceLength: 0.67
+  bounceRecoveryFraction: 0.11
+  redirects: 2
+  redirectRadius: 5.5
+  shadowAtGround: 0.42
+  shadowAtApex: 0.27
+  landingRingRadius: 0.62

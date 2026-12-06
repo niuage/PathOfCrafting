@@ -5,6 +5,7 @@ import random
 import sys
 
 import bpy
+import bmesh
 from mathutils import Vector
 
 
@@ -98,7 +99,7 @@ class Wall:
         self.uvs.append(uv)
         self.slots.append(int(swatch is not None))
 
-    def stone(self,outline,front,back,swatch=None,edge=.035,frame=None):
+    def stone(self,outline,front,back,swatch=None,edge=.035,frame=None,setback=0):
         """A dressed block with a hewn bevel on both exposed lips."""
         if swatch is None: swatch=R.randrange(10)
         if sum(x*z2-x2*z for (x,z),(x2,z2) in zip(outline,outline[1:]+outline[:1]))<0:
@@ -110,7 +111,13 @@ class Wall:
         edge=min(edge,(back-front)*.24,wx*.32,wz*.32)
         rings=[]
         for depth,inset in [(front,edge),(front+edge,0),(back-edge,0),(back,edge)]:
-            rings.append([(x+(cx-x)*inset/wx,depth,z+(cz-z)*inset/wz) for x,z in outline])
+            ring=[(x+(cx-x)*inset/wx,depth,z+(cz-z)*inset/wz) for x,z in outline]
+            if setback:
+                low=min(z for x,z in outline)
+                height=max(z for x,z in outline)-low
+                rake=setback*(back-depth)/(back-front)
+                ring=[(x,y+rake*(z-low)/height,z) for x,y,z in ring]
+            rings.append(ring)
         self.face(rings[0],swatch,frame)
         self.face(rings[-1][::-1],swatch,frame)
         for a,b in zip(rings,rings[1:]):
@@ -118,12 +125,12 @@ class Wall:
                 j=(i+1)%len(a)
                 self.face([a[i],b[i],b[j],a[j]],swatch,frame)
 
-    def block(self,a,b,lo,hi,front,back,swatch=None,chip=.065):
+    def block(self,a,b,lo,hi,front,back,swatch=None,chip=.065,setback=0):
         c=min(chip,(hi-lo)*.31,(b-a)*.22)
         cut=[c*R.uniform(.15,1.35) for _ in range(4)]
         p=[(a+cut[0],lo),(b-cut[1],lo),(b,lo+cut[1]),(b,hi-cut[2]),
            (b-cut[2],hi),(a+cut[3],hi),(a,hi-cut[3]),(a,lo+cut[0])]
-        self.stone(p,front,back,swatch)
+        self.stone(p,front,back,swatch,setback=setback)
 
     def finish(self):
         mesh=bpy.data.meshes.new(self.name)
@@ -137,7 +144,6 @@ class Wall:
         obj=bpy.data.objects.new(self.name,mesh)
         scene.collection.objects.link(obj)
         # Weld adjoining polygon corners while preserving split UVs.
-        import bmesh
         bm=bmesh.new()
         bm.from_mesh(mesh)
         bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.00004)
@@ -242,10 +248,11 @@ def buttress(w,x,top,width=.62):
     for i in range(n):
         lo=top*i/n
         hi=top*(i+1)/n
-        width0=width*(1-.32*i/n)
-        extent=.78*(1-.59*i/n)
+        # Broad foundation stones step back to the slimmer upright shaft.
+        width0=width*(1-.32*i/n)*([1.48,1.19][i] if i<2 else 1)
+        extent=.78*(1-.59*i/n)+(.22 if i==0 else 0)
         w.block(x-width0/2,x+width0/2,lo+.006,hi-.006,-h-extent,-h+.13,
-                R.choice([5,6,8,9,10,11]),chip=.069)
+                R.choice([5,6,8,9,10,11]),chip=.069,setback=.15 if i==0 else 0)
         if i in {n//2,n-1}:
             # Slope the water table back towards the vertical shaft.
             a=x-width0*.58
@@ -353,9 +360,28 @@ def quoins(w,side,height):
         if i%5==2:continue
         edge=.03 if side==0 else w.length-.03
         length=(.74 if i%2==0 else .50)*R.uniform(.86,1.07)
+        lo=i*.53+.02
+        hi=(i+1)*.53-.012
+        projection=.095
+        setback=0
+        if w.keep:
+            if i==0:
+                length+=.81
+                projection=.51
+                setback=.17
+            elif i==1:
+                length+=.59
+                hi+=.49
+                projection=.34
+                setback=.13
+            elif i%5==1:
+                # A single tall bond stone occupies the vacant course above.
+                length+=.36
+                hi+=.44
+                projection=.20
         a,b=sorted([edge,edge+length*(1 if side==0 else -1)])
-        w.block(a,b,i*.53+.02,(i+1)*.53-.012,-w.half-.095,-w.half+.045,
-                R.choice([3,5,6,8,9,10,11]))
+        w.block(a,b,lo,hi,-w.half-projection,-w.half+.045,
+                R.choice([3,5,6,8,9,10,11]),setback=setback)
 
 
 def tracery(w,c,b,s,r,rise):
@@ -378,8 +404,9 @@ def tracery(w,c,b,s,r,rise):
 
 
 # The upper storey of the western keep lists out above its much older base.
-w=build("West keep • hall front",(-9,1.6),(-3.4,1.6),[(3.96,9.20,9.20),(4.52,8.94,8.79),(5.6,8.48,8.4)],
-        [(2.78,0,1.39,.72,.84,.27),(2.80,5.27,6.76,1.03,1.32,.27)],True,(1,1),.94)
+w=build("West keep • hall front",(-9,1.6),(-3.4,1.6),
+        [(3.96,9.20,9.20),(4.52,8.94,8.79),(5.6,8.48,8.4)],
+        [(2.78,0,1.39,.72,.84,.27),(2.80,5.27,6.76,1.03,1.32,.27)],True,(1,1),1.12)
 tracery(w,2.8,5.27,6.76,1.03,1.32)
 quoins(w,0,9.1);quoins(w,1,8.4)
 band(w,0,5.6,3.54,.20,.23)
@@ -389,15 +416,18 @@ w.finish()
 w=build("West keep • torn east return",(-3.4,1.6),(-3.4,7.2),
         [(1.26,8.43,8.45),(1.8,7.72,7.51),(2.32,6.98,6.71),(3.10,5.93,5.54),
          (3.83,5.13,5.04),(4.45,5.76,6.05),(5.0,6.85,7.16),(5.6,7.62,7.86)],
-        [(1.43,4.52,5.50,.34,.49,.15),(3.5,1.07,2.0,.29,.45,.13)],True,(1,1),.94)
+        [(1.43,4.52,5.50,.34,.49,.15),(3.5,1.07,2.0,.29,.45,.13)],True,(1,1),1.12)
 quoins(w,0,8.35);quoins(w,1,7.6);band(w,0,5.6,3.54);w.finish()
 w=build("West keep • north parapet",(-3.4,7.2),(-9,7.2),
         [(1.3,7.87,7.9),(1.94,8.42,8.45),(2.62,8.87,8.89),(5.6,9.26,9.26)],
-        [(3.46,5.52,6.64,.53,.76,.21)],True,(1,1),.94)
+        [(3.46,5.52,6.64,.53,.76,.21)],True,(1,1),1.12)
 quoins(w,0,7.86);quoins(w,1,9.22);crown(w,2.62,5.6,9.35,[3.2,4.78]);w.finish()
-w=build("West keep • outer face",(-9,7.2),(-9,1.6),[(5.6,9.24,9.2)],
-        [(2.09,2.14,3.15,.33,.52,.16),(3.46,5.73,6.90,.47,.68,.18)],True,(1,1),.94)
-quoins(w,0,9.22);quoins(w,1,9.2);crown(w,0,5.6,9.33,[.64,2.22,3.8,5.1]);band(w,0,5.6,3.54);w.finish()
+w=build("West keep • outer face",(-9,7.2),(-9,1.6),
+        [(5.6,9.24,9.2)],
+        [(2.09,2.14,3.15,.33,.52,.16),(3.46,5.73,6.90,.47,.68,.18)],True,(1,1),1.12)
+quoins(w,0,9.22);quoins(w,1,9.2)
+crown(w,0,5.6,9.33,[.64,2.22,3.8,5.1])
+band(w,0,5.6,3.54);w.finish()
 
 # Curtain walls break down in discrete courses, with inclined fracture faces between them.
 w=build("North curtain",(-3.4,6.99),(5.55,6.99),
@@ -422,9 +452,9 @@ w=build("West breach • curtain foot",(-8.99,1.60),(-8.99,-5.81),
         [(1.35,4.57,4.48),(2.02,3.93,3.65),(2.72,3.16,2.88),(3.43,2.44,2.25),
          (4.11,1.79,1.68),(5.17,1.18,.92),(6.13,.53,.45),(7.41,.33,.28)])
 buttress(w,1.26,3.01);w.finish()
-w=build("Forewall • broken sill",(-8.99,-5.81),(-5.4,-5.81),[(.88,1.53,1.41),(1.64,1.15,.97),(2.49,.62,.54),(3.59,.32,.27)])
+w=build("Forewall • broken sill",(-8.99,-5.81),(-5.4,-5.81),[(.88,1.53,1.41),(1.64,1.15,.97),(2.49,.62,.54),(3.59,.32,.27)],thick=.68)
 buttress(w,.55,1.25);w.finish()
-w=build("Forewall • fractured approach",(-2.04,-5.95),(1.1,-5.95),[(.87,.52,.70),(1.52,1.11,1.26),(2.36,1.68,1.93),(3.14,2.49,2.71)]);w.finish()
+w=build("Forewall • fractured approach",(-2.04,-5.95),(1.1,-5.95),[(.87,.52,.70),(1.52,1.11,1.26),(2.36,1.68,1.93),(3.14,2.49,2.71)],thick=.68);w.finish()
 
 # Gatehouse with stepped shoulders, a moulded portal and the weathered moon escutcheon.
 w=build("Moon gate",(1.10,-5.95),(9.05,-5.95),

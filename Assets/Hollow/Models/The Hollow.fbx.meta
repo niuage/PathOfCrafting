@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Foxfire shaft
+    second: {fileID: 2100000, guid: e0b9472b71c6df3428a8cd0199cbbcda, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Paint_292636
     second: {fileID: -8843823619665832395, guid: 5cfb09a65c5645046924a8f2841f7adf, type: 2}
   - first:

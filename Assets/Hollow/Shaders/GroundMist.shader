@@ -7,7 +7,6 @@ Shader "Hollow/Low drifting mist"
         _Height ("Falloff height", Range(.1,4)) = 1.0
         [ToggleUI] _WorldSpaceFog ("World Space Fog", Float) = 1
         _WorldGroundY ("World Ground Height (m)", Float) = 0
-        _Focus ("Near and far softness", Range(0,2)) = 1
     }
     SubShader
     {
@@ -20,11 +19,10 @@ Shader "Hollow/Low drifting mist"
             #pragma fragment Frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
             struct V {float4 pos:SV_POSITION; float3 world:TEXCOORD0;};
             CBUFFER_START(UnityPerMaterial)
             half4 _Tint;
-            float _Density, _Height, _Focus, _WorldSpaceFog, _WorldGroundY;
+            float _Density, _Height, _WorldSpaceFog, _WorldGroundY;
             CBUFFER_END
             V Vert(float4 p:POSITION) { V o; o.world=TransformObjectToWorld(p.xyz);o.pos=TransformWorldToHClip(o.world);return o; }
             float random2(float2 p) { return frac(sin(dot(p,float2(71.8,219.1)))*43758.5453); }
@@ -69,6 +67,8 @@ Shader "Hollow/Low drifting mist"
                     float distanceAlongRay = enter + (j + .5) * stepSize;
                     float3 sampleOS = o + d * distanceAlongRay;
                     float edge = 1 - smoothstep(.73, 1, length(sampleOS.xz / footprintRadiiOS));
+                    // A tilted volume can cut the ground layer with either horizontal face.
+                    edge *= 1 - smoothstep(.43, .5, abs(sampleOS.y));
                     float3 mistPosition = mistOrigin + mistDirection * distanceAlongRay;
                     float billow = veil(mistPosition.xz * .39 + float2(_Time.y * .035, 0));
                     float height = mistPosition.y;
@@ -76,42 +76,7 @@ Shader "Hollow/Low drifting mist"
                     optical+=stepSize*density*edge*(.13+billow*billow*1.6);
                 }
                 float opacity=1-exp(-optical*_Density);
-                float3 focusWS = TransformObjectToWorld(float3(0, groundYOS + 3.0 / max(metresPerUnit.y, 1e-5), 0));
-                float focusZ = -TransformWorldToView(focusWS).z;
-                float sceneZ=-TransformWorldToView(surface).z;
-                float nearAmount=smoothstep(2.9,9.5,focusZ-sceneZ);
-                float farAmount=smoothstep(2.1,8.8,sceneZ-focusZ);
-                bool skyPixel=sceneZ>_ProjectionParams.z-.3;
-                float blur=saturate(max(nearAmount,farAmount)*_Focus);
-                half3 outColour=_Tint.rgb*opacity;
-                if (blur>.008)
-                {
-                    float2 radius=blur*float2(1/_ScaledScreenParams.x,1/_ScaledScreenParams.y)
-                        *_ScaledScreenParams.y*.0065;
-                    float2 dir=float2(.92,.37);
-                    half3 blurred=0;
-                    float contributions=0;
-                    [unroll] for(int k=0;k<12;k++)
-                    {
-                        float2 sampleUV=uv+radius*dir*sqrt((k+.5)/12);
-                        float weight=1;
-                        if(skyPixel) {
-                            float neighbour=SampleSceneDepth(sampleUV);
-                            #if UNITY_REVERSED_Z
-                            weight=step(.0001,neighbour);
-                            #else
-                            weight=step(neighbour,.9999);
-                            #endif
-                        }
-                        blurred+=weight*SampleSceneColor(sampleUV);
-                        contributions+=weight;
-                        dir=float2(-.73737*dir.x-.67549*dir.y,.67549*dir.x-.73737*dir.y);
-                    }
-                    float mixWeight=(1-opacity)*blur*contributions/12;
-                    outColour+=blurred*(mixWeight/max(1,contributions));
-                    opacity+=mixWeight;
-                }
-                return half4(outColour/max(opacity,.0001),opacity);
+                return half4(_Tint.rgb,opacity);
             }
             ENDHLSL
         }

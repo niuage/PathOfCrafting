@@ -10,7 +10,7 @@ Shader "Hollow/Moonlit cloud volume"
     }
     SubShader
     {
-        // The ground mist composites depth-blurred opaque colour at +20 and the earth shadow at +39.
+        // The ground mist composites at +20 and the earth shadow at +39.
         // Composite cloud scattering over that background after both passes.
         Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Transparent+50" "RenderType"="Transparent" }
         Pass

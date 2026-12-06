@@ -25,10 +25,11 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Density: 0.387
-    - _Focus: 0
-    - _Height: 0.71
+    - _Density: 0.348
+    - _Height: 0.6
+    - _WorldGroundY: 0
+    - _WorldSpaceFog: 1
     m_Colors:
-    - _Tint: {r: 0.39999998, g: 0.45999992, b: 0.6399999, a: 1}
+    - _Tint: {r: 0.37236732, g: 0.41906324, b: 0.5622641, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

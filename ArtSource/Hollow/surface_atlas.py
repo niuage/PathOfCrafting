@@ -57,6 +57,31 @@ def bind_blender_material(mat, ink, project):
         links.new(paint.outputs["Color"],bsdf.inputs["Emission Color"])
 
 
+def paint_face_noise(image, kind, variant, base):
+    """Lay two scales of quantized noise under the hand-painted cuts and rims."""
+    from PIL import Image
+    cluster = {"Door": (2, 7), "Weatherboard": (6, 2), "Slate": (3, 3)}
+    if kind not in cluster:
+        return
+    w, h = image.size
+    dx, dy = cluster[kind]
+    rng = Random(f"hollow/{kind}/{variant}")
+
+    def field(width, height):
+        samples = Image.new("L", (width, height))
+        samples.putdata([rng.randrange(256) for _ in range(width * height)])
+        return samples.resize((w, h), Image.Resampling.BILINEAR).load()
+
+    broad = field(max(2, w // dx), max(2, h // dy))
+    fine = field(max(2, 2*w // dx), max(2, 2*h // dy))
+    pixels = image.load()
+    for y in range(1, h-1):
+        for x in range(1, w-1):
+            signal = .63*broad[x,y] + .28*fine[x,y] + .09*rng.randrange(256)
+            shade = round((signal-127.5)/22)
+            pixels[x,y] = base + 5*shade
+
+
 def panel_image(kind, i):
     from PIL import Image, ImageDraw
     w, h = SIZE[kind]
@@ -64,6 +89,7 @@ def panel_image(kind, i):
     base = {"Door": 164, "Weatherboard": 161, "Slate": 157, "Glass": 207,
             "Masonry": 155, "Birch": 188, "Needles": 158}[kind]
     image = Image.new("L", (w, h), base)
+    paint_face_noise(image, kind, i, base)
     pen = ImageDraw.Draw(image)
     line, poly, rect = pen.line, pen.polygon, pen.rectangle
     # Paint the quiet face detail first; the existing rim, seam and knot masks go over it.
@@ -82,7 +108,7 @@ def panel_image(kind, i):
         line([(w-2, 1), (w-2, h-2)], 142)
         line([(w-1, 0), (w-1, h-1)], 105)
         line([(2, 0), (w-3, 0)], 192)
-        # Broad, stepped runout. Most of the face is a single paint value.
+        # Broad, stepped runout follows the length of the board.
         x = (4, 6, 4, 7, 5, 6, 4, 5)[i]
         y = (12, 38, 53, 7, 26, 44, 32, 18)[i]
         poly([(x, y), (x+1, y+8), (x+1, y+18), (x, y+24)], 150)

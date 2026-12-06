@@ -16,26 +16,26 @@ MonoBehaviour:
   deepColor: {r: 0.06, g: 0.26, b: 0.38, a: 1}
   shadowColor: {r: 0.32, g: 0.44, b: 0.57, a: 1}
   foamColor: {r: 0.83, g: 0.94, b: 0.88, a: 1}
-  depthDistance: 3
-  depthBands: 4
-  opacity: 0.76
+  depthDistance: 2.54
+  depthBands: 6
+  opacity: 0.591
   foamWidth: 0.16
   intersectionWidth: 0.1
   contactMaxDistance: 0.5
-  foamMotion: 0.4
-  foamScale: 1.5
+  foamMotion: 0.832
+  foamScale: 5.95
   foamSpeed: 0.2
   waveStrength: 0.08
   waveLength: 3
   waveSpeed: 0.35
   waveDirection: 25
-  glintDensity: 0.08
-  glintLength: 0.52
-  glintLengthVariation: 0
-  glintLengthAnimation: 0
-  glintLengthSpeed: 0.12
-  permanentGlintFraction: 0
-  patternScale: 1.2
+  glintDensity: 0.43
+  glintLength: 0.353
+  glintLengthVariation: 0.76
+  glintLengthAnimation: 0.98
+  glintLengthSpeed: 1
+  permanentGlintFraction: 0.31
+  patternScale: 1.19
   glintSpeed: 0.12
   animationRate: 8
   distortionScale: 0.65

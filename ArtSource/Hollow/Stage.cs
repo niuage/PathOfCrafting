@@ -50,6 +50,16 @@ public static class OctoberStage
         Group("Earth", "796057 805e52 765956 725655 805f57");
     }
 
+    public static void BindLanternBeam()
+    {
+        var glow = Effect("Porch lantern glow", "Hollow/Foxfire beam");
+        var importer = (ModelImporter)AssetImporter.GetAtPath(Fbx);
+        var id = new AssetImporter.SourceAssetIdentifier(typeof(Material), "Foxfire shaft");
+        if (importer.GetExternalObjectMap().TryGetValue(id,out var previous) && previous==glow) return;
+        importer.AddRemap(id,glow);
+        importer.SaveAndReimport();
+    }
+
     public static void PaintModel()
     {
         var source = AssetDatabase.LoadAssetAtPath<GameObject>(Fbx);
@@ -266,6 +276,7 @@ public static class OctoberStage
     {
         if(EditorApplication.isPlaying)throw new InvalidOperationException("Build the stage in Edit Mode.");
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+        BindLanternBeam();
         PaintModel();
         var previous=SceneManager.GetActiveScene();
         if(previous.path==SceneFile && previous.isDirty)throw new InvalidOperationException("Save the open Hollow scene before rebuilding.");
@@ -292,7 +303,7 @@ public static class OctoberStage
         Vector3 backward=new Vector3(-.68f,.275f,-.733f).normalized;
         cam.transform.position=aim+backward*32;cam.transform.rotation=Quaternion.LookRotation(-backward);
         cam.orthographic=true;cam.orthographicSize=9.60f;cam.nearClipPlane=.05f;cam.farClipPlane=125;
-        cam.gameObject.AddComponent<HollowOrbitCamera>();
+        var orbitCamera=cam.gameObject.AddComponent<HollowOrbitCamera>();
         cam.allowHDR=true;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=Ink("202b50");
         var data=cam.GetUniversalAdditionalCameraData();data.renderPostProcessing=true;data.requiresDepthTexture=true;data.requiresColorTexture=true;
         data.antialiasing=AntialiasingMode.SubpixelMorphologicalAntiAliasing;data.antialiasingQuality=AntialiasingQuality.High;
@@ -300,8 +311,9 @@ public static class OctoberStage
         sky.transform.rotation=cam.transform.rotation;
         sky.transform.SetParent(cam.transform,true);
         PlaceClouds(cam,sky);
-        Shape("Ground mist - moonlit hollow",PrimitiveType.Cube,new Vector3(0,4.2f,0),new Vector3(25,13,22),
+        var mist=Shape("Ground mist - moonlit hollow",PrimitiveType.Cube,new Vector3(0,4.2f,0),new Vector3(25,13,22),
             Effect("Low drifting mist","Hollow/Low drifting mist"));
+        mist.AddComponent<GroundMistFollow>().orbitCamera=orbitCamera;
         var shadow=Shape("Soft shadow below the clearing",PrimitiveType.Quad,new Vector3(0,-1.13f,0),new Vector3(35,32,1),
             Effect("Earth shadow","Hollow/Earth shadow"));
         shadow.transform.rotation=Quaternion.Euler(90,0,0);

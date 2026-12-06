@@ -374,7 +374,99 @@ def cabin():
     blob(p,(.37,.96,z-.22),(.052,.057,.04),'c29561')
     for j in range(2):
         box(p,(.06,.095-j*.044,-2.90-j*.29),(1.45+j*.19,.17,.38),pick(stone))
-    p.finish()
+    skew_front_joinery(p.finish())
+    front_deck()
+
+def skew_front_joinery(obj):
+    # Deform the finished mesh so grain, glass, rails and hardware keep their UVs.
+    mesh=obj.data
+    step_verts={v for f in mesh.polygons if mesh.materials[f.material_index].name[6:] in stone
+                for v in f.vertices}
+    for v in mesh.vertices:
+        if v.index in step_verts:
+            continue
+        x,depth,h=v.co+obj.location
+        if h>3:
+            t=(h-3.2)/1.23
+            xx=.08-.065*t+(x-.08)*(.97+.11*t)
+            hh=3.18+(h-3.2)*1.04+(.075+.10*t)*(x-.08)
+        else:
+            t=h/2.12
+            xx=.03+.14*t+(x-.03)*(.96+.19*t)
+            hh=.28+.98*h+.25*t*(x-.03)
+        v.co=Vector((xx,depth,hh))-obj.location
+    mesh.update()
+
+def front_deck():
+    p=Part('Porch - splintered landing and sleepers')
+    # Boards run out from the wall. The missing outer pieces expose both cross bearers.
+    lengths=(.69,.99,1.20,.79,1.28,1.38,1.34,1.39,1.32,1.21,.66,1.05,.82)
+    wood='79695e'
+    rng=random.Random(926)
+    spans=[]
+    for j,length in enumerate(lengths):
+        x=(j-6)*.326
+        width=rng.uniform(.286,.310)
+        back=-2.56+rng.uniform(-.02,.02)
+        yaw=rng.uniform(-.048,.048)
+        tilt=rng.uniform(-.028,.018)
+        if j in (0,3,10):
+            tilt-=.037
+        tip=rng.uniform(.65,.83)
+        # A long split runs back from the leading edge of three of the planks.
+        split=.24 if j in (2,7,11) else .045
+        outline=[(0,0),(1,0),(1,.95),(.89,1),(tip,1.01),
+                 (tip-.08,1-split),(tip-.15,.988),(.14,.97),(0,.91)]
+        first=len(p.verts)
+        rings=[]
+        for lift,inset in [(-.092,0),(-.012,0),(0,.014)]:
+            ring=[]
+            for u,v in outline:
+                u=inset+(1-2*inset)*u
+                ring.append((x+(u-.5)*width+yaw*v,.295+tilt*v+lift,back-v*length))
+            rings.append(ring)
+        p.add(rings,wood)
+        spans.append((first,len(p.verts),x,width,back,length,yaw,j%8))
+    supports={}
+    for z in (-2.72,-3.47):
+        first=len(p.verts)
+        box(p,(0,.128,z),(4.20,.15,.14),wood)
+        supports.update(dict.fromkeys(range(first,len(p.verts)),(True,0,z)))
+        for x in (-1.79,-.67,.67,1.79):
+            first=len(p.verts)
+            box(p,(x,.015,z),(.14,.31,.16),wood)
+            supports.update(dict.fromkeys(range(first,len(p.verts)),(False,x,z)))
+    for j in (1,3,4,6,8,11):
+        x=(j-6)*.326+.085
+        tube(p,[(x,.284,-2.78),(x,.304,-2.78)],[.016,.020],wood,5)
+    for x,z in [(-1.97,-3.12),(1.33,-3.01)]:
+        tube(p,[(x,.23,z),(x+.012,.34,z),(x-.028,.36,z+.018)],[.011,.010,.009],wood,5)
+    obj=p.finish()
+    uv=obj.data.uv_layers.new(name="Surface")
+    # The long axis of each horizontal plank uses the upright timber's grain sheet.
+    for f in obj.data.polygons:
+        span=next((s for s in spans if s[0]<=f.vertices[0]<s[1]),None)
+        support=supports.get(f.vertices[0])
+        for li in f.loop_indices:
+            px,pz,h=obj.data.vertices[obj.data.loops[li].vertex_index].co+obj.location
+            if span:
+                _,_,x,width,back,length,yaw,variant=span
+                v=(back-pz)/length
+                u=(px-x-yaw*v)/width+.5
+            elif support:
+                bearer,x,z=support
+                if bearer:
+                    u=((pz-z)/.14 if abs(f.normal.z)>.5 else (h-.128)/.15)+.5
+                    v=px/4.2+.5
+                else:
+                    u=((pz-z)/.16 if abs(f.normal.x)>.5 else (px-x)/.14)+.5
+                    v=(h-.015)/.31+.5
+                variant=3
+            else:
+                # The nail heads pick up the dark edge of the same wood atlas.
+                u,v,variant=1,.5,0
+            uv.data[li].uv=atlas_uv('Door',variant,u,v)
+    return obj
 
 def chimney():
     p=Part('Chimney - leaning clinker brick and black flue')
@@ -530,6 +622,58 @@ def bat(x,y,z,s,rot,index):
     for a in [-.07,.07]: tube(p,[v(a,.11,0),v(a*1.5,.30,0)],[.05*s,.008*s],'483346',4)
     p.finish()
 
+def foxfire_beam(lantern):
+    # Model the light as a closed, soft-sided spindle from the lantern's front pane.
+    # Here coordinates are Blender world space: Z is up and negative Y faces the path.
+    origin=Vector((-.48,-2.975,1.58))
+    axis=Vector((.37,-1,-.17)).normalized()
+    right=axis.cross(Vector((0,0,1))).normalized()
+    up=axis.cross(right)
+    rings=[(0,.038,.07),(.045,.100,.156),(.12,.150,.197),(.32,.260,.256),
+           (.55,.363,.333),(.77,.434,.382),(.90,.397,.355),(.97,.265,.238),(1,.018,.018)]
+    n=24
+    verts=[origin+axis*(2.08*t)+right*(a*cos(TAU*j/n))+up*(b*sin(TAU*j/n))
+           for t,a,b in rings for j in range(n)]
+    faces=[tuple(reversed(range(n)))]
+    for k in range(len(rings)-1):
+        for j in range(n):
+            i=k*n+j; nxt=k*n+(j+1)%n
+            faces.append((i,nxt,nxt+n,i+n))
+    faces.append(tuple(range(len(verts)-n,len(verts))))
+    mesh=bpy.data.meshes.new("Foxfire shaft")
+    mesh.from_pydata(verts,[],faces);mesh.update()
+    mesh.transform(Matrix.Translation(-origin))
+    uv=mesh.uv_layers.new(name="Falloff")
+    for f in mesh.polygons:
+        f.use_smooth=len(f.vertices)==4
+        for li in f.loop_indices:
+            i=mesh.loops[li].vertex_index
+            uv.data[li].uv=(i%n/n,rings[i//n][0])
+    mat=bpy.data.materials.new("Foxfire shaft")
+    mat.use_nodes=True
+    nodes,links=mat.node_tree.nodes,mat.node_tree.links
+    nodes.remove(nodes.get("Principled BSDF"))
+    split=nodes.new("ShaderNodeSeparateXYZ"); links.new(nodes.new("ShaderNodeTexCoord").outputs["UV"],split.inputs[0])
+    fade=nodes.new("ShaderNodeMath");fade.operation='SUBTRACT';fade.inputs[0].default_value=1
+    links.new(split.outputs["Y"],fade.inputs[1])
+    geo=nodes.new("ShaderNodeNewGeometry")
+    facing=nodes.new("ShaderNodeVectorMath");facing.operation='DOT_PRODUCT'
+    links.new(geo.outputs["Normal"],facing.inputs[0]);links.new(geo.outputs["Incoming"],facing.inputs[1])
+    mask=nodes.new("ShaderNodeMath");mask.operation='MULTIPLY';mask.use_clamp=True
+    links.new(facing.outputs["Value"],mask.inputs[0]);links.new(fade.outputs[0],mask.inputs[1])
+    emission=nodes.new("ShaderNodeEmission");emission.inputs["Color"].default_value=(.35,.76,.24,1)
+    emission.inputs["Strength"].default_value=.55
+    mix=nodes.new("ShaderNodeMixShader");links.new(mask.outputs[0],mix.inputs[0])
+    links.new(nodes.new("ShaderNodeBsdfTransparent").outputs[0],mix.inputs[1])
+    links.new(emission.outputs[0],mix.inputs[2])
+    links.new(mix.outputs[0],nodes.get("Material Output").inputs["Surface"])
+    mesh.materials.append(mat)
+    obj=bpy.data.objects.new("Porch - foxfire shaft",mesh)
+    lantern.users_collection[0].objects.link(obj)
+    obj.visible_shadow=False
+    obj.parent=lantern;obj.location=origin-lantern.location
+    return obj
+
 def props():
     pumpkin(-2.10,5.88,-.15,.47,-.81,0)
     for i,(x,z,s) in enumerate([(-4.5,-3.1,.45),(3.93,-4.55,.47),(4.55,-4.37,.26),(-3.18,-5.91,.28),(-5.32,1.1,.32),(4.85,2.31,.36)]):
@@ -547,7 +691,7 @@ def props():
         for k in [-1,1]:
             beam(p,(x+i*.09,y-.21,z+k*.09),(x+i*.133,y+.24,z+k*.133),.018,.018,'445c54')
     tube(p,[(x,y+.30,z),(x-.025,y+.45,z),(x,y+.48,z+.24)],[.035,.027,.032],'494b49',6)
-    p.finish()
+    foxfire_beam(p.finish())
     p=Part('Forest floor - fly agarics and creek stones')
     for cx,cz in [(-3.75,-4.85),(3.51,-3.93),(5.73,-2.58),(-4.47,1.54),(-2.90,-5.6),(6.18,2.9)]:
         for j in range(random.randint(3,6)):

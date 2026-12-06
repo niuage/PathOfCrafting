@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78571d3a9c8314dc6a88612ebcef15e1, type: 3}
+  m_Name: CanopyTest Foliage Bake
+  m_EditorClassIdentifier: PixelWorld.Rendering::PixelDemo.Atmosphere.PixelTreeBake
+  canopySurface: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+  leafMaterial: {fileID: 2100000, guid: a82304430e02849afb0a928667477708, type: 2}
+  targetCount: 800
+  minimumSpacing: 0.01
+  seed: 1947
+  cardSize: 0.17
+  maximumWind: 0.337
+  bakedLeaves: {fileID: 4300000, guid: a5b5ff189903c43e5b971e96ca48cdce, type: 2}
+  achievedCount: 800

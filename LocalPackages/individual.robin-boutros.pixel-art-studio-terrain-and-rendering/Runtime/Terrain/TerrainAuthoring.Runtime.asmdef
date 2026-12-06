@@ -1,0 +1,11 @@
+{
+  "name": "TerrainAuthoring.Runtime",
+  "rootNamespace": "TerrainAuthoring",
+  "references": [
+    "Unity.Burst",
+    "Unity.Collections",
+    "Unity.Mathematics",
+    "Unity.Splines"
+  ],
+  "autoReferenced": true
+}

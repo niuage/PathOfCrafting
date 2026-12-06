@@ -1,0 +1,13 @@
+{
+  "name": "PixelWorld.Rendering.Tests",
+  "references": [
+    "PixelWorld.Rendering",
+    "PixelWorld.Rendering.Editor",
+    "TerrainAuthoring.Water.Rendering",
+    "TerrainAuthoring.Runtime",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

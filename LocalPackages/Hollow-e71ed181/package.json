@@ -1,0 +1,39 @@
+{
+  "name": "individual.robin-boutros.pixel-art-studio-terrain-and-rendering",
+  "version": "0.1.0",
+  "displayName": "3D Pixel Art Studio - Terrain & Rendering",
+  "description": "Mesh terrain authoring, pixel rendering, lighting, atmosphere and weather tools for Unity URP.",
+  "unity": "6000.4",
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.4.0",
+    "com.unity.inputsystem": "1.19.0",
+    "com.unity.burst": "1.8.28",
+    "com.unity.collections": "6.4.0",
+    "com.unity.mathematics": "1.3.3",
+    "com.unity.splines": "2.9.1"
+  },
+  "keywords": [
+    "terrain",
+    "pixel-art",
+    "urp",
+    "atmosphere",
+    "world-building"
+  ],
+  "samples": [
+    {
+      "displayName": "Showcases",
+      "description": "Terrain authoring, upstream pixel rendering and native reference demonstrations. Includes supporting scripts, materials and renderer assets.",
+      "path": "Samples~/Showcases"
+    },
+    {
+      "displayName": "Polygon Water Pond",
+      "description": "Editable polygon pond with plain URP and pixel renderers, profile, cutout foliage and foreground particles. See Documentation~/Water.md for rendering setup and current validation limits.",
+      "path": "Samples~/WaterPond"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/niuage/3DPixelArt.git",
+    "type": "git",
+    "revision": "15f76cb677833649c94391d5413e2cf7538360fc"
+  }
+}

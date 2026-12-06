@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: West cloud
+  m_Shader: {fileID: 4800000, guid: 159609324d2f3844b87c7a7436b0bb3f, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _CloudDensity:
+        m_Texture: {fileID: 11700000, guid: f59089f1e98250740b19032cf9d2b683, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Extinction: 2.05
+    m_Colors:
+    - _Ambient: {r: 0.30999997, g: 0.33999997, b: 0.45999992, a: 1}
+    - _MoonWorld: {r: 28.978182, g: 0.37940693, b: 23.884983, a: 0.7}
+    - _Moonlight: {r: 0.54, g: 0.5, b: 0.46, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

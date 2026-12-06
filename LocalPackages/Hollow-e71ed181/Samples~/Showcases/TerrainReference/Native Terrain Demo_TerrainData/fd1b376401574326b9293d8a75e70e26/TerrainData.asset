@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0a314d713ed3420a8f6b7c91d031463, type: 3}
+  m_Name: TerrainData
+  m_EditorClassIdentifier: TerrainAuthoring.Runtime::TerrainAuthoring.TerrainBakedData
+  owner: Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/TerrainReference/Native Terrain Demo.unity|fd1b376401574326b9293d8a75e70e26
+  chunks:
+  - coordinate: {x: 0, y: 0}
+    sourceHash: 442e862070d6b9db9d5debaa3e7a3306
+    grassHash: 910d756a0356a657c72cd1a6174fbb7f
+    surface: {fileID: 4300000, guid: f19e620c3f4844ae3981ab89a0438ba5, type: 2}
+    collision: {fileID: 4300000, guid: 38e32349b37914ace9e79df8df0f21fc, type: 2}
+    grass: {fileID: 11400000, guid: aeed1774e9a8848f3bc3d5715136c260, type: 2}

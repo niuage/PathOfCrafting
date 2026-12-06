@@ -1,0 +1,7 @@
+{
+  "name": "TerrainAuthoring.Water.Editor",
+  "rootNamespace": "TerrainAuthoring.Editor",
+  "references": ["TerrainAuthoring.Runtime", "TerrainAuthoring.Editor", "TerrainAuthoring.Water.Rendering", "PixelWorld.Rendering", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

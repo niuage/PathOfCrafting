@@ -1,0 +1,33 @@
+{
+  "source": "https://github.com/bababuyyy/unity-isometric-pixel-pipeline",
+  "remapped_guids": {
+    "99c9720ab356a0642a771bea13969a05": "c58b05ba4dc4558cb5901a5db054a021",
+    "10fc4df2da32a41aaa32d77bc913491c": "1140fe319e955a0497751ad635bbf01b",
+    "f288ae1f4751b564a96ac7587541f7a2": "737ede38b07c557cbd947d4496bb9063"
+  },
+  "imported_assets": [
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Grass/MAT_Grass.mat",
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Objs/icosphere.fbx",
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Objs/rock.obj",
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Objs/rock_2.obj",
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Rendering/PC_Renderer.asset",
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Scenes/Test/ShaderTest.unity",
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Settings/SampleSceneProfile.asset",
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Toon/MAT_ToonBeige.mat",
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Toon/MAT_ToonBrown.mat",
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Toon/MAT_ToonEsmerald.mat",
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Toon/MAT_ToonGreenGrass.mat",
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Toon/MAT_ToonGrey.mat",
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Toon/MAT_ToonRed.mat",
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Toon/MAT_ToonTerracotta.mat",
+    "Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/_Recovery/0.unity"
+  ],
+  "notes": [
+    "Existing adapted scripts/shaders reused.",
+    "Removed dangling unused _NoiseTexture material reference.",
+    "Scene renderer selection configured by UpstreamDemoSetup.",
+    "Original renderer is explicitly selected at index 1 on both project pipelines; forward rendering enabled.",
+    "Removed obsolete serialized probeVolumeResources block (not present in installed UniversalRendererData).",
+    "Layer 3 named Terrain to match original scene masks."
+  ]
+}

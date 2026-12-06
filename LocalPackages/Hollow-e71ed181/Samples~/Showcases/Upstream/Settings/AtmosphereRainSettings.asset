@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d14e8c7ec9246bbad75d40644b97765, type: 3}
+  m_Name: AtmosphereRainSettings
+  m_EditorClassIdentifier: PixelWorld.Rendering::PixelDemo.Atmosphere.AtmosphereRainSettings
+  rainStreakTexture: {fileID: 2800000, guid: 715453782ce1e41a7b7f52d22f22a2c2, type: 3}
+  rain: 1
+  rainIntensity: 0.67
+  streakSpeed: 4.78
+  streakDirection: 0
+  streakScale: 1
+  splashStrength: 0.55
+  impactDensity: 2
+  splashRadius: 0.12
+  maximumSplashSlope: 50
+  spatterStrength: 0.65
+  spatterHeight: 3
+  rippleStrength: 0.5
+  rippleRadius: 0.28
+  leafResponseStrength: 2.63
+  leafImpactRate: 0.61
+  leafRecoveryTime: 0.272
+  lightning: 1
+  lightningInterval: {x: 5, y: 5}
+  lightningDuration: 0.28
+  lightningIntensity: 3.5
+  lightningColor: {r: 0.7, g: 0.8, b: 1, a: 1}
+  doubleFlashChance: 35
+  doubleFlashGap: {x: 0.06, y: 0.15}
+  secondFlashStrength: 0.75
+  lightningElevation: {x: 30, y: 65}
+  lightningSeed: 1947
+  lightningLeafStrength: 1
+  lightningLeafShadeColor: {r: 1, g: 1, b: 1, a: 1}
+  lightningLeafMidColor: {r: 0.4704966, g: 0.6385763, b: 0.9150943, a: 1}
+  lightningLeafColor: {r: 0.8, g: 0.88, b: 1, a: 1}
+  lightningLeafToneVariation: 0.8
+  lightningLeafWrap: 0.63
+  lightningLeafThreshold: 0.5
+  lightningLeafVariation: 0.22
+  lightningLeafCoverage: 0.7

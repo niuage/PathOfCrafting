@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0a314d713ed3420a8f6b7c91d031463, type: 3}
+  m_Name: TerrainData
+  m_EditorClassIdentifier: TerrainAuthoring.Runtime::TerrainAuthoring.TerrainBakedData
+  owner: Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/TerrainDemos/TerrainShowcase.unity|bb4638cb34f84622bf6201babbded379
+  chunks:
+  - coordinate: {x: -1, y: -1}
+    sourceHash: 29cefd7503bd47c5a1cca66d207baebe
+    grassHash: 3b6fb6045a817a7f5443da178c83e8ae
+    surface: {fileID: 4300000, guid: c30888155bcbc446abd683763a2886bc, type: 2}
+    collision: {fileID: 4300000, guid: 17202de88a9e64ac69aa56adc4954747, type: 2}
+    grass: {fileID: 11400000, guid: f018218f8b7264c42b0178eaa1ea1310, type: 2}
+  - coordinate: {x: 0, y: -1}
+    sourceHash: c64cb50756229d08d13e30d4b297f984
+    grassHash: 9dcc34523983b67144f2fc8fabba599f
+    surface: {fileID: 4300000, guid: 1dccfb77ba92842d6b9135526282f4b6, type: 2}
+    collision: {fileID: 4300000, guid: cbb839aeb22374c31b024d3147e9a4fc, type: 2}
+    grass: {fileID: 11400000, guid: 004b45ecc8d2a4f30858b8e8f50f2e0c, type: 2}
+  - coordinate: {x: -1, y: 0}
+    sourceHash: 02a24db8e620e51066af50ad729ee419
+    grassHash: e002d9dca03b430782267595c3de8a42
+    surface: {fileID: 4300000, guid: 6f92634855ee741c19ace29b5324890a, type: 2}
+    collision: {fileID: 4300000, guid: a0449541c33894a5394e3c1d4382d408, type: 2}
+    grass: {fileID: 11400000, guid: fad20ba9b3e4e4e4bbb0d6e4f0316e93, type: 2}
+  - coordinate: {x: 0, y: 0}
+    sourceHash: 94232334d366832513b3e84b145c524e
+    grassHash: bd3e433460582079e7f78aa8b30e9aac
+    surface: {fileID: 4300000, guid: dc095b1eb4fa042d58d14425bc6f2125, type: 2}
+    collision: {fileID: 4300000, guid: 1332288bbbd3a4bfcb11b86523602eb7, type: 2}
+    grass: {fileID: 11400000, guid: 2c607a0e82ecc42a4a3b5bcdbc810f9f, type: 2}

@@ -1,0 +1,12 @@
+Source: https://github.com/bababuyyy/unity-isometric-pixel-pipeline
+Commit: f08bc6bf34b81c265171972610b23a8ef7c8d019
+License: MIT (see LICENSE.txt)
+Local changes:
+- Input System support; aspect-correct camera snapping using active renderer dimensions.
+- URP signed/octahedral normal encoding; safe outline thresholds and depth remapping.
+- Save/overwrite guards for demo regeneration; bounded, valid-only grass batching.
+- Explicit sun/moon main-light handoff; scene/camera-scoped environment uniforms.
+- Stable cloud phase; per-camera pan compensation; removal of obsolete outline feature.
+- Filtered downsampling without redundant color copy, cached shader IDs and live-only controls.
+See the package README and Documentation~ for current setup and limits.
+UPSTREAM.md is the original upstream documentation, retained unchanged for reference.

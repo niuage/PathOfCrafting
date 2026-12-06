@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0a314d713ed3420a8f6b7c91d031463, type: 3}
+  m_Name: TerrainData
+  m_EditorClassIdentifier: TerrainAuthoring.Runtime::TerrainAuthoring.TerrainBakedData
+  owner: Assets/Scenes/The Hollow.unity|8600c1d5b72a402e9af37f916a58f06a
+  chunks:
+  - coordinate: {x: 0, y: 0}
+    sourceHash: b23b6f575a1df035eb9e571b2276e22e
+    grassHash: b73af1e8d94a1e82c25475861937fc56
+    surface: {fileID: 4300000, guid: 5f7ddbe0c0943164f86110e2d12e42ed, type: 2}
+    collision: {fileID: 4300000, guid: 53f8860ff67bd1d4db20f8e7aa16c7c2, type: 2}
+    grass: {fileID: 11400000, guid: 833f8dbc6ff82d545b2e4e49fcc99049, type: 2}
+  - coordinate: {x: 0, y: -1}
+    sourceHash: 95cd3fd3d84aa53caade4bebf0c7456c
+    grassHash: cb561d639c4e5ce5a7cee7d09c9b1f22
+    surface: {fileID: 4300000, guid: 9c7e7662c12df6b4191d67996424eeee, type: 2}
+    collision: {fileID: 4300000, guid: d2606c727bdbe704ebede9bf8603f32c, type: 2}
+    grass: {fileID: 11400000, guid: 2c9b03a44a7c96146b8459e4026bba36, type: 2}
+  - coordinate: {x: -1, y: -1}
+    sourceHash: 56782c42b31f5f0df6188241c31f3116
+    grassHash: 121701ebaece63725b126ce32d5d1f25
+    surface: {fileID: 4300000, guid: a7487be40cc151746820e50f0dda1ca0, type: 2}
+    collision: {fileID: 4300000, guid: 2f4125f68bb4c2c49aa55169068ce866, type: 2}
+    grass: {fileID: 11400000, guid: c2f80bbadaaa8274abf1f3c0022b636f, type: 2}
+  - coordinate: {x: -1, y: 0}
+    sourceHash: d9ae18d4bfa7dedff5a92e7d7f64e037
+    grassHash: b2b62bf67dd492d64a319054e8dfd2bd
+    surface: {fileID: 4300000, guid: 999cdd4ea91ad3f43a117d90247c54e7, type: 2}
+    collision: {fileID: 4300000, guid: acae2df49b2cdbe418617f031d02ce4a, type: 2}
+    grass: {fileID: 11400000, guid: f77a95a97b0a1ab49847053fcf79a995, type: 2}

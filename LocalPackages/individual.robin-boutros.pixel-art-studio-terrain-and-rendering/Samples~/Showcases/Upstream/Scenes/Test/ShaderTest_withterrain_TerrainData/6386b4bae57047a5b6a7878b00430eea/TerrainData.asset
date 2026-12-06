@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0a314d713ed3420a8f6b7c91d031463, type: 3}
+  m_Name: TerrainData
+  m_EditorClassIdentifier: TerrainAuthoring.Runtime::TerrainAuthoring.TerrainBakedData
+  owner: Assets/Samples/3D Pixel Art Studio - Terrain & Rendering/0.1.0/Showcases/Upstream/Scenes/Test/ShaderTest_withterrain.unity|6386b4bae57047a5b6a7878b00430eea
+  chunks:
+  - coordinate: {x: 0, y: 0}
+    sourceHash: 625dc519815d04a7c7b8073a02f1d81b
+    grassHash: 15c94b2386a60370a294acbe35aa2468
+    surface: {fileID: 4300000, guid: 1d8a9cc1d39451c4195480ccc04fa4e5, type: 2}
+    collision: {fileID: 4300000, guid: 2361debb608f0124398975209e68ad90, type: 2}
+    grass: {fileID: 11400000, guid: 3df21232f52cf894f809071396c79cb5, type: 2}
+  - coordinate: {x: -1, y: 0}
+    sourceHash: 8cd9def5470574a7b57560f9385752e1
+    grassHash: ce3fc43f191968c395f6aab17b07f7ac
+    surface: {fileID: 4300000, guid: 4045c0a1e162b964fb41f05db87e2a06, type: 2}
+    collision: {fileID: 4300000, guid: 57ace11c60cbd3d4988fe9061d053471, type: 2}
+    grass: {fileID: 11400000, guid: 468561b4e4039fe4596c8f854af771c1, type: 2}
+  - coordinate: {x: -1, y: -1}
+    sourceHash: 0e472610d34ac79633f101d052147543
+    grassHash: dde22600b361d25f6e7c462c40bad4f2
+    surface: {fileID: 4300000, guid: 3082f05b87b1acb46a0e018f4878cefd, type: 2}
+    collision: {fileID: 4300000, guid: 1b50a49b66df0d343bba0ba0ee0f642f, type: 2}
+    grass: {fileID: 11400000, guid: 449b37913a3e9ba498502541bb31b2cc, type: 2}
+  - coordinate: {x: 0, y: -1}
+    sourceHash: dbe5454843e98273ce61657eeacb115b
+    grassHash: 1fddcafdfe0d12e2b7dcc53ea6762aa8
+    surface: {fileID: 4300000, guid: af454e2afd378244b82e902751fbd387, type: 2}
+    collision: {fileID: 4300000, guid: 3625937eb49228f4ca817459166799f1, type: 2}
+    grass: {fileID: 11400000, guid: c748ecb8698ef4143b13d3087a1183d9, type: 2}
+  - coordinate: {x: 1, y: -1}
+    sourceHash: 6ca2dd2f72e87a67583173bb68653dde
+    grassHash: e522aa5e4353b26b0677a160726f691c
+    surface: {fileID: 4300000, guid: 4a3ac2b9e6ba89c469714b2f1f9619b1, type: 2}
+    collision: {fileID: 4300000, guid: 383d6467958bc45469b1d3d76a14a333, type: 2}
+    grass: {fileID: 11400000, guid: 1672b02df6fcfc341958c3718bd68003, type: 2}
+  - coordinate: {x: 1, y: 0}
+    sourceHash: 412b4d0382b4d7c7348fc1f19dd5dfd7
+    grassHash: d48f236624ca4ca1d3c4d5334601183c
+    surface: {fileID: 4300000, guid: a8183d8c22296c74580cc53e6473073d, type: 2}
+    collision: {fileID: 4300000, guid: 85ffd75c332c07943957fdf2ca19cd18, type: 2}
+    grass: {fileID: 11400000, guid: 87d9bb748f5485c4d8451f66b9fe2e02, type: 2}

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: VolumeLight
+  m_Shader: {fileID: 4800000, guid: 295f320a13f0240efb6407bc799e80be, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Falloff: 0.82
+    - _HaloBlend: 1
+    - _HaloFalloff: 1.26
+    - _HaloIntensity: 0.48
+    - _HaloSize: 0.13
+    - _HaloSteps: 5.2
+    - _Intensity: 1.2
+    - _LightBlend: 1
+    - _LightSteps: 5.9
+    - _NormalWrap: 0.438
+    - _OutlineBoost: 1.07
+    - _ParticleStreams: 0
+    - _ScreenShadows: 0
+    - _ShadowBias: 0.025
+    - _ShadowSteps: 12
+    - _ShadowThickness: 0.3
+    m_Colors:
+    - _LightColor: {r: 1, g: 0.65, b: 0.18, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

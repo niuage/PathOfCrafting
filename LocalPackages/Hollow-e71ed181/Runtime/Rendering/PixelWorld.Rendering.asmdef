@@ -1,0 +1,10 @@
+{
+  "name": "PixelWorld.Rendering",
+  "references": [
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.InputSystem",
+    "TerrainAuthoring.Water.Rendering"
+  ],
+  "autoReferenced": true
+}

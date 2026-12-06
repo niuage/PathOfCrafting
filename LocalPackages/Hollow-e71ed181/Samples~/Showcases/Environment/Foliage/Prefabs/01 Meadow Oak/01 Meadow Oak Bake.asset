@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78571d3a9c8314dc6a88612ebcef15e1, type: 3}
+  m_Name: 01 Meadow Oak Bake
+  m_EditorClassIdentifier: PixelWorld.Rendering::PixelDemo.Atmosphere.PixelTreeBake
+  canopySurface: {fileID: 4300000, guid: 73fc1c1cfdc84d0897e6e3ad5470d0ac, type: 2}
+  leafMaterial: {fileID: 2100000, guid: 504b55ef3fff4394b88c498b44b985c6, type: 2}
+  targetCount: 3400
+  minimumSpacing: 0.1
+  seed: 7213
+  cardSize: 0.59
+  maximumWind: 0.085
+  bakedLeaves: {fileID: 4300000, guid: f6dcea10a5214eb3b522d52c4a6e86c9, type: 2}
+  achievedCount: 3400

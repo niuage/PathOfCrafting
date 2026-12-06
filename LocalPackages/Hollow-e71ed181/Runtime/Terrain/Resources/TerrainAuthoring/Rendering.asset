@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68507a88afd54748b4411867457997b4, type: 3}
+  m_Name: Rendering
+  m_EditorClassIdentifier: TerrainAuthoring.Runtime::TerrainAuthoring.TerrainRenderingResources
+  atlasShader: {fileID: 4800000, guid: 5bef01ddbfd144a2382237aa1c7cf8c3, type: 3}
+  bakedShader: {fileID: 4800000, guid: 8c09210d521b4f34a2bf63d51f90e64b, type: 3}

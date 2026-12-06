@@ -1,0 +1,35 @@
+UPSTREAM SCENES
+
+Tools > Pixel Pipeline > Open Upstream Grass Demo opens Scenes/Test/ShaderTest.unity
+and selects GrassManager. Press Play: grass is generated at runtime, not saved
+as GameObjects in the scene. Stop Play Mode before switching scenes.
+Open Upstream Recovery Scene opens _Recovery/0.unity, the author's alternate
+recovery snapshot (starting at a different time of day).
+
+Both scenes and all referenced project assets are imported. Existing adapted
+scripts/shaders/textures are reused. Source GUID conflicts with this project's
+template assets were remapped; see UPSTREAM_SCENES_IMPORT.json.
+
+Original grass settings:
+- GrassManager / GrassSpawner: 35,000 requested instances, built-in Quad mesh.
+- Grass/MAT_Grass.mat: GPU instancing enabled; shader Custom/GrassBlade.
+- Bounds center (0,0,0), extents (40,2,40); raycasts hit Terrain layer 3.
+- Height scale 0.4 to 0.6; width scale 0.35 in GrassSpawner.
+- Textures/grassleaf.png supplies blade alpha; foliage_sprite.png and
+  accentleaf.png supply accent sprites; WindNoise.png animates wind.
+- World-space color patches use Albedo2Noise.png and Albedo3Noise.png,
+  coordinated with Toon/MAT_ToonGreenGrass.mat on Plane.
+- DayNightManager and EnvironmentManager drive lighting and cloud shadows.
+
+Original controls: WASD/arrows move the red player, Space jumps,
+right mouse drag orbits the camera, scroll zooms.
+
+The imported PC_Renderer is registered as renderer index 1 on both existing
+pipeline assets. Only upstream scene cameras select it; the cottage retains
+its existing renderer. Both imported scenes are listed disabled in Build
+Settings so the existing startup scene remains unchanged.
+
+ShaderTest and the recovery scene were verified in Play Mode on
+Unity 6000.4.0f1 / Metal. Each upstream scene places all 35,000 grass blades.
+See the package documentation for setup and validation.
+Tests stop Play Mode and restore the original scene on completion.

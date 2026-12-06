@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee011bc8290b42c8b394c5aa6216dc70, type: 3}
+  m_Name: Scatter Profile Test
+  m_EditorClassIdentifier: TerrainAuthoring.Runtime::TerrainAuthoring.TerrainScatterProfile
+  Density: 0.1
+  Entries:
+  - Id: f2dd34324b254326a9d1ff78c8a291a5
+    Prefab: {fileID: 919132149155446097, guid: 40face57073218d4b84c04efed7001fb, type: 3}
+    Enabled: 1
+    Weight: 1
+    Radius: 1
+    Scale: {x: 1, y: 1}
+    Yaw: {x: 0, y: 360}
+    Tilt: {x: 0, y: 0}
+    Alignment: 0
+    GroundOffset: 0
+    Slope: {x: 0, y: 45}
+    LimitHeight: 0
+    Height: {x: 0, y: 0}
+    MaterialSlots: 32767
+    OverrideVerticalBounds: 0
+    VerticalBounds: {x: 0, y: 2}
+  - Id: b618add6a74942e38fa806dfe1ed273d
+    Prefab: {fileID: 919132149155446097, guid: 5f8924a87712732419d869ba05b2bc42, type: 3}
+    Enabled: 1
+    Weight: 1
+    Radius: 1
+    Scale: {x: 1, y: 1}
+    Yaw: {x: 0, y: 360}
+    Tilt: {x: 0, y: 0}
+    Alignment: 0
+    GroundOffset: 0
+    Slope: {x: 0, y: 45}
+    LimitHeight: 0
+    Height: {x: 0, y: 0}
+    MaterialSlots: 32767
+    OverrideVerticalBounds: 0
+    VerticalBounds: {x: 0, y: 2}
+  - Id: 9416eb78324f4c6889035814fcc650c4
+    Prefab: {fileID: 3618222233847335136, guid: bc5465cc4fe05475fb3b2d4d3d032898, type: 3}
+    Enabled: 1
+    Weight: 0.5
+    Radius: 1
+    Scale: {x: 1, y: 1}
+    Yaw: {x: 0, y: 360}
+    Tilt: {x: 0, y: 0}
+    Alignment: 0
+    GroundOffset: 0
+    Slope: {x: 0, y: 45}
+    LimitHeight: 0
+    Height: {x: 0, y: 0}
+    MaterialSlots: 32767
+    OverrideVerticalBounds: 0
+    VerticalBounds: {x: 0, y: 2}

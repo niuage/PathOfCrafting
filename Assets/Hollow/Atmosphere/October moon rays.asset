@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 459c11975156452cba7fb7cfeacdd184, type: 3}
+  m_Name: October moon rays
+  m_EditorClassIdentifier: PixelWorld.Rendering::PixelDemo.Atmosphere.AtmosphereRaySettings
+  lightRays: 0
+  rayPreview: 0
+  projectedSliceCount: 6
+  projectedSliceSpacing: 1.5
+  projectedSliceOpacity: 0.075
+  projectedMaxOpacity: 0.16
+  projectedDayColor: {r: 0.65882355, g: 0.7254902, b: 0.8980392, a: 1}
+  projectedNightColor: {r: 0.65882355, g: 0.7254902, b: 0.8980392, a: 1}
+  projectedNightMultiplier: 0.25
+  projectedRainMultiplier: 0.65
+  projectedAngleResponse: 0.15
+  projectedContactFade: 2
+  projectedObjectShadows: 1
+  projectedHeightRange: {x: -2, y: 80}
+  projectedPatternEnabled: 1
+  projectedPattern: {fileID: 2800000, guid: 6652af55d219ae140917aa0f906dd55d, type: 3}
+  projectedPatternScale: 0.04
+  projectedPatternCutoff: 0.25
+  projectedEdgeWidth: 0.08
+  projectedPatternVelocity: {x: 0.005, y: 0}
+  rayFollowCamera: 1
+  rayFitCameraView: 1
+  rayVolume:
+    m_Center: {x: 0, y: 3, z: 0}
+    m_Extent: {x: 12, y: 5, z: 12}
+  rayGroundHeight: 0
+  rayFollowLookAhead: 100
+  rayHorizontalFeather: 6
+  rayVerticalFeather: 1

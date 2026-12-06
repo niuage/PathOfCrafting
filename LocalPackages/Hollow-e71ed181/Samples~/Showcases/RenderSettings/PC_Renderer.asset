@@ -1,0 +1,141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-86074722504303006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e151b410d49e0c43baf9d3f7c3556c9, type: 3}
+  m_Name: Isometric Pixel Pipeline
+  m_EditorClassIdentifier: Assembly-CSharp::PixelRendererFeature
+  m_Active: 1
+  settings:
+    width: 640
+    height: 360
+    outlineMaterial: {fileID: 2100000, guid: 61d77b0acb1a4d2479b7f73500cf593b, type: 2}
+    compositeMaterial: {fileID: 2100000, guid: 25ffe5f110fd9a34a86ce64a5498ab9a, type: 2}
+    upscaleMaterial: {fileID: 2100000, guid: 3aa9b113e29784946a0a0616f17c960f, type: 2}
+    lineTint: {r: 0.05, g: 0.05, b: 0.08, a: 1}
+    creaseTint: {r: 1, g: 0.55, b: 0.1, a: 1}
+    flipPalettes: 0
+    lineDarken: 0.4
+    creaseBrighten: 0.3
+    lineOverlay: 0
+    lineAlpha: 1
+    creaseOverlay: 1
+    creaseAlpha: 1
+    convexCutoff: 0.1
+    creaseFeather: 0
+    concaveCutoff: 0.01
+    concaveZCutoff: 0.5
+    kernelRadius: 1
+    zDeltaCutoff: 0.15
+    angleZCutoff: 0.5
+    angleZScale: 2
+    depthDiffLow: 0
+    depthDiffHigh: 0.05
+    normalSmoothLow: 0.05
+    normalSmoothHigh: 0.3
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de640fe3d0db1804a85f9fc8f5cadab6, type: 3}
+  m_Name: PC_Renderer
+  m_EditorClassIdentifier: 
+  debugShaders:
+    debugReplacementPS: {fileID: 4800000, guid: cf852408f2e174538bcd9b7fda1c5ae7, type: 3}
+    hdrDebugViewPS: {fileID: 4800000, guid: 573620ae32aec764abd4d728906d2587, type: 3}
+    probeVolumeSamplingDebugComputeShader: {fileID: 7200000, guid: 53626a513ea68ce47b59dc1299fe3959, type: 3}
+  probeVolumeResources:
+    probeVolumeDebugShader: {fileID: 0}
+    probeVolumeFragmentationDebugShader: {fileID: 0}
+    probeVolumeOffsetDebugShader: {fileID: 0}
+    probeVolumeSamplingDebugShader: {fileID: 0}
+    probeSamplingDebugMesh: {fileID: 0}
+    probeSamplingDebugTexture: {fileID: 0}
+    probeVolumeBlendStatesCS: {fileID: 0}
+  m_RendererFeatures:
+  - {fileID: 7833122117494664109}
+  - {fileID: -86074722504303006}
+  - {fileID: -6498580094862685773}
+  m_RendererFeatureMap: ad6b866f10d7b46c629efdf47e33cefeb30949add567d0a5
+  m_UseNativeRenderPass: 1
+  xrSystemData: {fileID: 0}
+  postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
+  m_AssetVersion: 3
+  m_PrepassLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_OpaqueLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_TransparentLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_DefaultStencilState:
+    overrideStencilState: 0
+    stencilReference: 1
+    stencilCompareFunction: 3
+    passOperation: 2
+    failOperation: 0
+    zFailOperation: 0
+  m_ShadowTransparentReceive: 1
+  m_RenderingMode: 0
+  m_DepthPrimingMode: 0
+  m_CopyDepthMode: 0
+  m_DepthAttachmentFormat: 0
+  m_DepthTextureFormat: 0
+  m_AccurateGbufferNormals: 0
+  m_IntermediateTextureMode: 0
+--- !u!114 &7833122117494664109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f62c9c65cf3354c93be831c8bc075510, type: 3}
+  m_Name: ScreenSpaceAmbientOcclusion
+  m_EditorClassIdentifier: 
+  m_Active: 0
+  m_Settings:
+    AOMethod: 0
+    Downsample: 0
+    AfterOpaque: 0
+    Source: 1
+    NormalSamples: 1
+    Intensity: 0.4
+    DirectLightingStrength: 0.25
+    Radius: 0.3
+    Samples: 1
+    BlurQuality: 0
+    Falloff: 100
+    SampleCount: -1
+--- !u!114 &-6498580094862685773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9875d1a7e487147e0b3d47579abd84ba, type: 3}
+  m_Name: Water surfaces
+  m_EditorClassIdentifier: TerrainAuthoring.Water.Rendering::TerrainAuthoring.WaterRendering.WaterRendererFeature
+  m_Active: 1
+  reflectionPlaneBudget: 1
+  sceneViewReflections: 1
+  reflectionRendererIndex: 0

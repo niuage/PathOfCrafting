@@ -1,0 +1,49 @@
+# Spline terrain paths
+
+A Terrain Path uses Unity Splines to project a palette texture and tint onto the ground and hide grass along its footprint. Moving, disabling or deleting the path restores the original terrain appearance and grass. The terrain's painted samples, cached grass placements, collision and heights remain intact.
+
+## Draw and edit
+
+1. Open **Tools > Terrain Authoring > Open Authoring**, select a scene terrain, open **Paths** and click **Draw Spline Path**. The same action is available under **GameObject > Terrain Authoring > Spline Path** and **Tools > Terrain Authoring > Paths > Draw Path** with a terrain selected.
+2. Click at least two points on the ground. **Enter** finishes an open path; **Backspace** removes the last draft point; **Esc** cancels. Drawing creates one undoable path under **Terrain > Paths**.
+3. Click **Edit Settings** in a path's row to open its settings directly below the controls in Terrain Authoring. Set **Width**, **Edge Softness**, **Surface**, **Tint** and vegetation settings there or in the Inspector; both edit the same saved properties with Undo/Redo. Surface selects a texture from the terrain's palette. The default selects the first nongrass palette slot when available.
+4. Click **Edit Path Points** or **Paths > Edit Points**. Drag points over the terrain, click **+** to insert, and select a point then press **Delete** to remove it. **Esc** cancels a point move or exits editing. Losing Scene View focus during a drag cancels that move. Undo/Redo supports creation, settings and point editing.
+
+The Spline component retains standard Unity spline data. Its native spline tools can edit tangent modes and handles or close the spline into a loop. The simple path editor inserts Auto Smooth knots. Use one spline with 2–256 knots per Terrain Path. Separate path objects can cross and overlap.
+
+## Appearance and vegetation
+
+- **Width** is the full solid width in world units. Open paths have round end caps.
+- **Edge Softness** adds an outward blend on each side. Zero gives a smooth, sharp boundary reconstructed from an interpolated signed-distance field. The boundary follows the curve between cache texels; it is not snapped to the terrain cells or mask pixels. Only a screen-pixel coverage ramp is used for antialiasing. Nonzero softness adds the requested world-space blend.
+- **Edge Noise** displaces the boundary inward and outward in world units, without adding softness. **Edge Noise Size** controls the size of the irregularities. Noise is fixed in world space, consistent across chunk boundaries, and affects both the ground and grass clearance. Zero disables noise. Ground distance fields use four samples per terrain cell, clamped to 32–256 intervals per chunk axis. Interpolation locates the edge between these samples. Very narrow paths and noise features smaller than the sample spacing still need smaller terrain cells to be resolved accurately.
+- **Paint Surface** can be disabled for grass-only clearings. Textures tile in terrain coordinates using the selected palette slot's scale and surface tint, multiplied by the path Tint. Texture direction follows the terrain axes rather than the curve.
+- **Priority** controls layering at overlaps. Higher priorities blend over lower ones; equal priorities place the stronger local coverage above weaker coverage. Soft edges retain the underlying path rather than revealing the original terrain.
+- **Clear Grass** hides both ordinary blades and decorative grass accents, including forced placements. **Grass Border** extends the solid cleared area outward from each side. Edge Softness adds a stable, spatially dithered vegetation transition beyond it. Disabling Clear Grass retains vegetation independently of the painted path.
+
+Projection is vertical onto upward-facing terrain surfaces. This version supports upright terrains, including translation, rotation around the vertical axis and positive uniform scale. It does not flatten the ground, create raised road meshes, align textures along the spline, or distinguish vertically stacked surfaces at the same X/Z position. It works with this package's MeshTerrain, rather than Unity's built-in Terrain component.
+
+## Runtime, saving and export
+
+Save the scene or authoring prefab to retain paths and spline data. Unity Splines 2.9.1 is a declared package dependency. Mask textures are transient and regenerate from the saved path data.
+
+Runtime code can move a path or its spline knots, toggle its GameObject/component, or change public path settings. These changes update the affected masks and grass batches without modifying source terrain. `TerrainPath.Invalidate()` also forces an update. Unchanged masks and grass batches are reused. Each affected chunk caches one scalar signed-distance field per intersecting path, using 2 bytes per texel per path and no mip chain. The shader reconstructs each boundary, then composites by priority, local coverage and stable ID. Tints and palette slots remain independent of coverage, so hard and soft crossings preserve the underlying paths. The common case of up to 32 paths uses uniform style data; larger counts use a tiny metadata texture. Fully covering paths skip weaker contributions. Depth/shadow passes skip path color sampling. The spline's segment bounds hierarchy limits distance queries to nearby segments.
+
+The renderer resolves surface paths once per camera. Terrains with no valid surface paths skip chunk traversal and property-block work. Active terrains reuse the chunk-query list and bind only intersecting chunks; moving or removing paths clears their former renderer bindings once. Grass-only paths do not activate surface rendering.
+
+Distance-field rasterization and path grass filtering run as Burst-compiled jobs over snapshots of the spline's bounds hierarchy. Automatic execution uses serial Burst for small rebuilds and parallel jobs from 4096 total path-field texels or 8192 grass roots. Spline evaluation, scene objects, texture uploads and final grass batch packing remain on the main thread. Each job writes independent rows of its path field; no per-pixel sorting or color-compositing scratch is needed. Temporary native buffers are released after completion. Very dense chunks above 262144 visible roots retain the managed grass fallback to bound temporary root memory.
+
+Edge noise is evaluated only during cache rebuilding; it adds no noise sampling to the terrain or grass shader. One distance lookup per relevant path reconstructs the edge without testing spline segments in the shader. Frequent changes over large areas still require mask rasterization, texture uploads and grass batch packing, so profile animated paths in the target player. Cache memory and boundary lookups follow the number of paths intersecting a chunk. Equal-priority overlapping soft edges require extra coverage comparisons to preserve their ordering; use explicit priorities for dense crossings. One chunk can hold up to the device’s texture-array slice limit; excessive counts report a warning instead of allocating an unsupported texture. Static exports bake the reconstructed edge into the requested atlas resolution, which still limits exported texture detail.
+
+`Tools/Validation/TerrainPathPerformanceChecks.cs` compares warmed complete managed, serial Burst and parallel mask/grass rebuilds, with and without edge noise, and writes measurements to `Temp/PathValidation/performance.json`. Mask timings include spline refresh, snapshots, allocation and texture upload. Grass timings include path filtering and visible-index packing, excluding final draw-batch packing. These Editor measurements are not player frame-rate guarantees.
+
+## Grass extensions (assessment)
+
+Partial grass retention can extend the existing deterministic root filtering: scale the removal coverage by `1 - remainingFraction`. This retains the same roots between rebuilds and preserves their original placements. It needs no second spawning system or extra shader work. Keeping more roots naturally increases grass rendering and overdraw relative to clearing them all.
+
+A path-specific grass tint can also be calculated when batches rebuild. The current grass shader has palette modes that ignore the root's original color, so multiplying that color alone would not reliably tint every style. A cached per-instance tint multiplier applied after palette/accent sampling would cover both blades and accents: a small RGB multiply in the shader plus an additional instanced attribute, without another material or draw call. It would use the path's existing spatial queries and invalidation; source colors remain intact for restoration. Overlap tint policy and whether decorative accents should be tinted need defining in that follow-up. Neither grass extension is included in this version.
+
+Source terrain rendering and the default runtime atlas material both apply live paths. Custom runtime atlas materials must implement the path shader properties and sampling to display live paths. Static GLB and Unity terrain prefab exports bake path appearance into their surface atlases. As with other static terrain exports, grass and path editing components are excluded. Authoring prefabs retain editable paths normally.
+
+Validation: `TerrainAuthoring.Editor.TerrainPathChecks.Run()` exercises geometry, chunk boundaries, caching, grass restoration, ownership, Undo/Redo, invalid input, transforms and GPU export rendering through the Unity CLI. `TerrainAuthoring.Editor.TerrainPathGestureChecks.Run()` verifies actual Scene View events and writes its result under `Temp/PathValidation`. `Tools/Validation/TerrainPathPlayRegression.cs` runs through `script eval_file` in Play Mode and validates the live runtime atlas shader and grass restoration. Stop Play Mode after running it.
+
+Development validation currently targets Unity 6000.4 / URP 17.4 on macOS Metal; other graphics APIs require separate release validation.

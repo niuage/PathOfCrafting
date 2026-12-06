@@ -1,0 +1,15 @@
+[gd_resource type="NoiseTexture2D" format=3]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_7ky05"]
+noise_type = 0
+frequency = 0.005
+fractal_lacunarity = 2.2
+fractal_gain = 0.75
+fractal_weighted_strength = 0.5
+
+[resource]
+noise = SubResource("FastNoiseLite_7ky05")
+seamless = true
+in_3d_space = true
+normalize = false
+seamless_blend_skirt = 0.67

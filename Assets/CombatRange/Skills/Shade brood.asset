@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d347e390634a82d4bb86c39c639f724e, type: 3}
+  m_Name: Shade brood
+  m_EditorClassIdentifier: Assembly-CSharp::Hollow.Combat.FieldSkill
+  title: Shade brood
+  hint: A brood of shades follows you and fires at nearby posts.
+  model: {fileID: 4300000, guid: 71776d8b149713b4984f44faa23e255e, type: 2}
+  focusModel: {fileID: 0}
+  ink: {r: 0.7647059, g: 0.64705884, b: 0.85490197, a: 1}
+  windup: 0.08
+  interval: 3.45
+  reach: 7
+  speed: 23
+  damage: 5
+  restLength: 0.86
+  windupLength: 0.55
+  attackLength: 1.37
+  squashHold: 0.12
+  widthCompensation: 0.5
+  trailWidth: 0.092
+  trailLifetime: 0.09
+  hitRadius: 0.18
+  hitPause: 0.022
+  impactSize: 1
+  impactFlecks: 6
+  cameraKick: 0.046
+  poisonTicks: 0
+  tickDamage: 3
+  tickInterval: 0.28
+  art: 11
+  carriesBook: 0
+  mantle: {fileID: 0}
+  duration: 3.25
+  pulseInterval: 0.54
+  radius: 1.52
+  count: 3
+  moveMultiplier: 1.7
+  stunDuration: 0.65
+  jumpHeight: 1.9
+  shot: {fileID: 11400000, guid: 6c94f82b20ee694409ead120159eb319, type: 2}

@@ -8,6 +8,7 @@ namespace Hollow.Combat
         public override Trajectory trajectory => Trajectory.Bolt;
 
         [Header("Projectile launch")]
+        public bool spellbook = true;
         [Min(0)] public float muzzleOffset = .38f;
         [Min(0)] public float pullback = .18f;
     }

@@ -147,6 +147,18 @@ class Wall:
         bm=bmesh.new()
         bm.from_mesh(mesh)
         bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.00004)
+        if self.keep or self.name.startswith("North watch •"):
+            # All four walls share the tower's axis, including its existing lean.
+            # Scale only in plan so each masonry course stays at its original height.
+            cx,cy,height=(-6.2,4.4,10.22) if self.keep else (7.3,5.34,6.78)
+            lean_x,lean_y=(-.069,.018) if self.keep else (0,0)
+            base_scale,top_scale=.84,1.20
+            for vert in bm.verts:
+                x,y,z=vert.co
+                scale=base_scale+(top_scale-base_scale)*z/height
+                axis_x,axis_y=cx+lean_x*z,cy+lean_y*z
+                vert.co=(axis_x+(x-axis_x)*scale,axis_y+(y-axis_y)*scale,z)
+            bm.normal_update()
         bm.to_mesh(mesh)
         bm.free()
         mesh.update()

@@ -2,14 +2,16 @@ using UnityEngine;
 
 namespace Hollow.Combat
 {
-    public enum Trajectory { Bolt, Skip, Weave, Cleave, Thrust }
+    public enum Trajectory { Bolt, Skip, Weave, Cleave, Thrust, Field }
 
     public abstract class RangeSkill : ScriptableObject
     {
         public abstract Trajectory trajectory { get; }
         public virtual float SecondDelay => 0;
         public string title;
+        [TextArea(1,2)] public string hint;
         public Mesh model;
+        [Tooltip("Optional weapon carried while this skill is selected, such as a bow.")] public Mesh focusModel;
         public Color ink = Color.white;
 
         [Header("Cast")]
@@ -38,5 +40,10 @@ namespace Hollow.Combat
         [Min(0)] public float impactSize = 1;
         [Range(0,24)] public int impactFlecks = 6;
         [Min(0)] public float cameraKick = .046f;
+
+        [Header("Poison on hit")]
+        [Min(0)] public int poisonTicks;
+        [Min(1)] public int tickDamage=3;
+        [Min(.05f)] public float tickInterval=.28f;
     }
 }

@@ -4,6 +4,7 @@ namespace Hollow.Combat
 {
     public abstract class MeleeSkill : RangeSkill
     {
+        public SpringSettings carrySpring = new();
         [Header("Rest and recovery")]
         [Min(0)] public float restSideOffset = .64f;
         public float restForwardOffset = .08f;

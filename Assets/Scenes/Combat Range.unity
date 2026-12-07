@@ -2488,8 +2488,40 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 442480fa06c097c48a6e2a054b5cf1bf, type: 2}
   - {fileID: 11400000, guid: 92d62564e1c83c249821f0c812b76f10, type: 2}
   - {fileID: 11400000, guid: f815673dcc064a6458b7928b254b322e, type: 2}
+  - {fileID: 11400000, guid: 5db5bc4e2f8d61a45bd47815fcc8dc4d, type: 2}
+  - {fileID: 11400000, guid: 440055d79a8d17548baf57e8ec7d6426, type: 2}
+  - {fileID: 11400000, guid: 43f182bdebde7de468e32405602f997e, type: 2}
+  - {fileID: 11400000, guid: a18bd055177b0ad4a93b34db51a9ee59, type: 2}
+  - {fileID: 11400000, guid: 94770d3052760dd42a85d7f8ce67077f, type: 2}
+  - {fileID: 11400000, guid: fa8a790a7a21ce84383d834f7620d912, type: 2}
+  - {fileID: 11400000, guid: 6274ec65438a94f4bbb22cc6bce684b0, type: 2}
+  - {fileID: 11400000, guid: 7ec6f0fafa1763c409d3478ae30f95e0, type: 2}
+  - {fileID: 11400000, guid: cbf1c76f55b23824993107ec32c81f58, type: 2}
+  - {fileID: 11400000, guid: 5f82849b2d98d15448046877551d1a8c, type: 2}
+  - {fileID: 11400000, guid: 44881d5fd84e6f547b5e9db0e8a0583a, type: 2}
+  - {fileID: 11400000, guid: ecff1698e52a45547af6d9c38669afe8, type: 2}
+  - {fileID: 11400000, guid: b4b353fc30a6f8548938b16d22d83c3d, type: 2}
+  - {fileID: 11400000, guid: bb121eecb0306674f830ac513f37e068, type: 2}
+  - {fileID: 11400000, guid: cb1a8b8bb6eb7e34c942ea2c73c14749, type: 2}
+  - {fileID: 11400000, guid: 26929471c04300a4fbada481cdfce271, type: 2}
+  - {fileID: 11400000, guid: 3b77ff1f07628a54db45ea2785c27430, type: 2}
+  - {fileID: 11400000, guid: fdbdc0d3585dcc6459169c778608c97c, type: 2}
+  - {fileID: 11400000, guid: 6c94f82b20ee694409ead120159eb319, type: 2}
+  - {fileID: 11400000, guid: 987341c022244f041949bcf3b19d9114, type: 2}
   carved: {fileID: 2100000, guid: e20af7f4cd58a0846aaf90016bf6ee03, type: 2}
   footprint: {fileID: 4300000, guid: 70ce4a5ba0963c94a8e6b906f37c7aa5, type: 2}
+  spellbook:
+    bookMesh: {fileID: 4300000, guid: ec4f2b3dc5b556e449ceea2a7663120d, type: 2}
+    spring:
+      positionFrequency: 3.6
+      turnFrequency: 2.9
+      damping: 0.73
+      maxPositionLag: 0.55
+    bookLead: 0.77
+    bookSide: 0.43
+    handSide: 0.54
+    refillTime: 0.16
+  springFollow: 1
 --- !u!114 &767207722
 MonoBehaviour:
   m_ObjectHideFlags: 0

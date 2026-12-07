@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d347e390634a82d4bb86c39c639f724e, type: 3}
+  m_Name: Sentry bows
+  m_EditorClassIdentifier: Assembly-CSharp::Hollow.Combat.FieldSkill
+  title: Sentry bows
+  hint: Plant two bows near the cursor. They keep firing after a skill swap.
+  model: {fileID: 4300000, guid: 1ac2a9d7fdef3aa4ca59d92297becc01, type: 2}
+  focusModel: {fileID: 0}
+  ink: {r: 0.90588236, g: 0.7411765, b: 0.5333333, a: 1}
+  windup: 0.08
+  interval: 2.65
+  reach: 8
+  speed: 23
+  damage: 7
+  restLength: 0.86
+  windupLength: 0.55
+  attackLength: 1.37
+  squashHold: 0.12
+  widthCompensation: 0.5
+  trailWidth: 0.092
+  trailLifetime: 0.09
+  hitRadius: 0.18
+  hitPause: 0.022
+  impactSize: 1
+  impactFlecks: 6
+  cameraKick: 0.046
+  poisonTicks: 0
+  tickDamage: 3
+  tickInterval: 0.28
+  art: 4
+  carriesBook: 0
+  mantle: {fileID: 0}
+  duration: 2.45
+  pulseInterval: 0.3
+  radius: 1.15
+  count: 2
+  moveMultiplier: 1.7
+  stunDuration: 0.65
+  jumpHeight: 1.9
+  shot: {fileID: 11400000, guid: fa8a790a7a21ce84383d834f7620d912, type: 2}

@@ -17,6 +17,32 @@ namespace Hollow.Combat
         float dashTime, dashReady, footstep, gait;
         Vector3 dashHeading;
         float castPulse;
+        float boostUntil, speedFactor=1, veilUntil, vaultAge, vaultDuration, vaultHeight, lift;
+        Vector3 takeoff, landing;
+        Renderer skin;
+        MaterialPropertyBlock pigment;
+        bool paintedVeil;
+        void Awake()
+        {
+            skin=body.GetComponent<Renderer>();
+            pigment=new MaterialPropertyBlock();
+        }
+        public bool Veiled => Time.time<veilUntil;
+        public bool Sprinting => Time.time<boostUntil;
+
+        internal void Boost(float duration,float multiplier) { boostUntil=Time.time+duration; speedFactor=multiplier; }
+        internal void Veil(float duration) { veilUntil=Time.time+duration; }
+        Vector3 FloorPoint(Vector3 p) => new Vector3(Mathf.Clamp(p.x,-bounds.x,bounds.x),0,Mathf.Clamp(p.z,-bounds.y,bounds.y));
+        internal void BeginVault(Vector3 point,float duration,float height)
+        {
+            takeoff=transform.position; landing=FloorPoint(point);
+            vaultAge=0; vaultDuration=duration; vaultHeight=height; dashTime=0;
+        }
+        internal void Blink(Vector3 point)
+        {
+            vaultDuration=0; lift=0; dashTime=0;
+            transform.position=FloorPoint(point); Velocity=Vector3.zero;
+        }
 
         internal void ReadAim(Camera view)
         {
@@ -49,7 +75,7 @@ namespace Hollow.Combat
                 }
             }
 
-            Vector3 wanted = input * moveSpeed;
+            Vector3 wanted = input * moveSpeed * (Sprinting ? speedFactor : 1);
             Velocity = Vector3.MoveTowards(Velocity,wanted,dt*acceleration);
             float burst = Mathf.Min(dt,dashTime);
             dashTime -= burst;
@@ -78,10 +104,23 @@ namespace Hollow.Combat
                 footstep=0; ink.Puff(pos+Vector3.up*.06f,-Velocity.normalized,burst>0 ? 3:1);
             }
             transform.position=pos;
+            if(vaultAge<vaultDuration)
+            {
+                vaultAge=Mathf.Min(vaultDuration,vaultAge+dt);
+                float t=vaultAge/vaultDuration;
+                transform.position=Vector3.Lerp(takeoff,landing,Mathf.SmoothStep(0,1,t));
+                lift=4*t*(1-t)*vaultHeight;
+            }
             castPulse=Mathf.MoveTowards(castPulse,0,dt*7);
             float bob=Mathf.Abs(Mathf.Sin(gait)) * Mathf.Min(1,Velocity.magnitude/moveSpeed);
-            body.localPosition=Vector3.up*(bob*.085f+.018f*Mathf.Sin(Time.time*3));
+            body.localPosition=Vector3.up*(lift+bob*.085f+.018f*Mathf.Sin(Time.time*3));
             body.localScale=new Vector3(1+castPulse*.12f,1-castPulse*.13f+bob*.04f,1+castPulse*.08f);
+            if(paintedVeil!=Veiled)
+            {
+                paintedVeil=Veiled;
+                pigment.SetColor("_Pigment",Veiled ? new Color(.20f,.14f,.32f) : Color.white);
+                skin.SetPropertyBlock(pigment);
+            }
         }
 
         internal void FaceAim()

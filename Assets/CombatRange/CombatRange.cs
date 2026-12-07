@@ -46,8 +46,17 @@ namespace Hollow.Combat
             var kb=Keyboard.current;
             var mouse=Mouse.current;
             if (kb!=null)
+            {
+                if(kb.tabKey.wasPressedThisFrame)
+                {
+                    int pages=(skills.loadout.Length+Slots.Length-1)/Slots.Length;
+                    int step=kb.shiftKey.isPressed ? -1 : 1;
+                    skills.Select(((skills.Selected/Slots.Length+step+pages)%pages)*Slots.Length);
+                }
+                if(kb.fKey.wasPressedThisFrame) skills.springFollow=!skills.springFollow;
                 for (int i=0;i<Slots.Length;i++)
-                    if (kb[Slots[i]].wasPressedThisFrame) skills.Select(i);
+                    if (kb[Slots[i]].wasPressedThisFrame) skills.Select(skills.Selected/Slots.Length*Slots.Length+i);
+            }
             if (mouse!=null && mouse.scroll.y.ReadValue()!=0)
             {
                 int count=skills.loadout.Length;
@@ -62,6 +71,7 @@ namespace Hollow.Combat
             PlaceCamera();
             player.ReadAim(view);
             player.FaceAim();
+            skills.Follow(Time.deltaTime);
             if (mouse!=null && mouse.leftButton.wasPressedThisFrame) bufferedUntil=Time.time+.11f;
             if ((mouse!=null && mouse.leftButton.isPressed) || Time.time<=bufferedUntil)
                 if (skills.TryCast(player.Aim,player.AimDistance)) bufferedUntil=-1;
@@ -123,6 +133,7 @@ namespace Hollow.Combat
                 float x=pos.x/scale,y=h-pos.y/scale;
                 Fill(new Rect(x-17,y,34,4), Panel);
                 Fill(new Rect(x-16,y+1,32*dummy.HealthFraction,2),new Color(.96f,.67f,.36f));
+                if(dummy.Stunned) GUI.Label(new Rect(x-32,y-16,64,16),"Stunned",hintStyle);
             }
             foreach (var hit in numbers)
             {
@@ -138,21 +149,29 @@ namespace Hollow.Combat
                 GUI.Label(number,hit.label,numberStyle);
             }
 
-            float tile=Mathf.Min(130,(w-24)/skills.loadout.Length);
-            float left=(w-tile*skills.loadout.Length)*.5f, top=h-71;
-            for (int i=0;i<skills.loadout.Length;i++)
+            int page=skills.Selected/Slots.Length;
+            int first=page*Slots.Length;
+            int count=Mathf.Min(Slots.Length,skills.loadout.Length-first);
+            float tile=Mathf.Min(146,(w-24)/Slots.Length);
+            float left=(w-tile*Slots.Length)*.5f, top=h-76;
+            for (int i=first;i<first+count;i++)
             {
                 RangeSkill skill=skills.loadout[i];
-                float x=left+i*tile;
+                float x=left+(i-first)*tile;
                 bool selected=skills.Selected==i;
                 Fill(new Rect(x+1,top,tile-2,35),selected ? new Color(.23f,.19f,.24f,.97f) : Panel);
                 Fill(new Rect(x+8,top+8,19,19),selected ? skill.ink*.76f : new Color(.28f,.24f,.29f));
-                GUI.Label(new Rect(x+8,top+7,19,19),(i+1).ToString(),keyStyle);
+                GUI.Label(new Rect(x+8,top+7,19,19),(i-first+1).ToString(),keyStyle);
                 GUI.Label(new Rect(x+33,top,tile-35,34),skill.title,nameStyle);
                 if (selected) Fill(new Rect(x+1,top+33,(tile-2)*skills.ReadyFraction,2),skill.ink);
             }
-            Fill(new Rect(left+1,top+37,tile*skills.loadout.Length-2,22),new Color(.105f,.085f,.126f,.83f));
-            GUI.Label(new Rect(0,top+37,w,22),"WASD  Move       Space  Dash       Mouse  Aim       Hold LMB  Attack       1–5 / Wheel  Skill",hintStyle);
+            string details=skills.Current.hint;
+            if(player.Veiled) details="Stealth   ·   Land a hit to ambush and stun";
+            else if(player.Sprinting) details="Sprint active   ·   Move with WASD";
+            if(!string.IsNullOrEmpty(details)) GUI.Label(new Rect(0,top-25,w,22),details,hintStyle);
+            Fill(new Rect(left+1,top+37,tile*Slots.Length-2,26),Panel);
+            int total=(skills.loadout.Length+Slots.Length-1)/Slots.Length;
+            GUI.Label(new Rect(0,top+37,w,26),$"WASD Move    Space Dash    LMB Cast    1–5 / Wheel Skill    Tab Page {page+1}/{total}    F Spring {(skills.springFollow ? "on" : "off")}",hintStyle);
             GUI.matrix=saved;
         }
         void OnDestroy() { sound?.Dispose(); }

@@ -8,6 +8,7 @@ namespace Hollow.Combat
         public override Trajectory trajectory => Trajectory.Thrust;
         public override float SecondDelay => stagger;
         [Header("Sword thrust")]
+        public bool paired=true;
         [Min(0)] public float stagger = .115f;
         [Min(0)] public float pullback = .66f;
         [Min(0)] public float minimumThrustTime = .115f;

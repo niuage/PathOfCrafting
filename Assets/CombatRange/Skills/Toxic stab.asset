@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 023d81e20023d844ca064d35d1c146c1, type: 3}
+  m_Name: Toxic stab
+  m_EditorClassIdentifier: Assembly-CSharp::Hollow.Combat.SwordSkill
+  title: Toxic stab
+  hint: A single poisoned thrust leaves three damage ticks.
+  model: {fileID: 4300000, guid: a23623d6063c7d740abfef51edfccb17, type: 2}
+  focusModel: {fileID: 0}
+  ink: {r: 0.6784314, g: 0.47843128, b: 0.7921569, a: 1}
+  windup: 0.08
+  interval: 0.47
+  reach: 3.7
+  speed: 26
+  damage: 13
+  restLength: 0.86
+  windupLength: 0.38
+  attackLength: 1.9
+  squashHold: 0.12
+  widthCompensation: 0.5
+  trailWidth: 0.092
+  trailLifetime: 0.09
+  hitRadius: 0.18
+  hitPause: 0.022
+  impactSize: 1
+  impactFlecks: 6
+  cameraKick: 0.046
+  poisonTicks: 3
+  tickDamage: 3
+  tickInterval: 0.28
+  carrySpring:
+    positionFrequency: 3.6
+    turnFrequency: 2.9
+    damping: 0.73
+    maxPositionLag: 0.55
+  restSideOffset: 0.64
+  restForwardOffset: 0.08
+  restAngle: 18
+  bobHeight: 0.045
+  bobFrequency: 0.8
+  recovery: 0.19
+  minimumReach: 1
+  paired: 0
+  stagger: 0.115
+  pullback: 0.66
+  minimumThrustTime: 0.115
+  stretchRiseFraction: 0.25
+  stretchReleaseFraction: 0.76
+  finishLength: 1.12
+  returnArc: 0.63
+  returnAngle: 24
+  tipOffset: 1.1

@@ -9,6 +9,9 @@ namespace Hollow.Combat
         internal const float Radius = .43f;
         public int Health { get; private set; }
         public int Hits { get; private set; }
+        float stunUntil;
+        internal bool Stunned => Ready && Time.time<stunUntil;
+        internal void Stun(float seconds) { stunUntil=Time.time+seconds; }
         internal bool Ready => Health > 0;
         internal float HealthFraction => (float)Health / durability;
         internal Vector3 Chest => transform.position + Vector3.up * .86f;
@@ -59,6 +62,7 @@ namespace Hollow.Combat
             body.localScale = scale * new Vector3(1+.42f*press-.12f*stretch,1-.46f*press+.30f*stretch,1+.26f*press);
             body.position = transform.position + kick * (.27f*recoil);
             body.rotation = Quaternion.AngleAxis(29*recoil,Vector3.Cross(Vector3.up,kick)) * transform.rotation * rest;
+            if(Stunned) body.rotation*=Quaternion.Euler(0,0,7*Mathf.Sin(Time.time*20));
             block.SetFloat(Flash, Mathf.Clamp01(1-(age-.041f)/.045f));
             skin.SetPropertyBlock(block);
         }
